@@ -1,5 +1,6 @@
 import type { AnalyzedComment } from "@/src/types/api";
 import { formatDateTime, formatScore } from "@/src/lib/format";
+import { cleanCommentText } from "@/src/lib/text";
 
 export function RecentCommentList({
   comments,
@@ -15,7 +16,7 @@ export function RecentCommentList({
       {comments.map((comment) => (
         <article key={comment.id} className="py-4">
           <p className="line-clamp-3 text-sm leading-6 text-slate-300">
-            {comment.body}
+            {cleanCommentText(comment.body)}
           </p>
           <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500">
             <span>{comment.author_name ?? "unknown"}</span>
